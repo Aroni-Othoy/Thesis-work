@@ -1,0 +1,83 @@
+Notebook[{Cell[
+CellGroupData[{Cell[
+TextData[{"sigma",StyleBox[RowBox[{" ","="," "}]],"PauliMatrix",StyleBox[
+RowBox[{" ","/@"," ","{"}]],"1",StyleBox[RowBox[{","," "}]],"2",",","3","}"}],"WolframAlphaShort",
+CellLabel -> "In[66]:= ",ExpressionUUID -> "b8018628-8f13-46c4-8d6c-53f7ca0ae1b3"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"0",",","1"}],"}"}],",",RowBox[
+{"{",RowBox[{"1",",","0"}],"}"}]}],"}"}],",",RowBox[{"{",RowBox[{RowBox[{"{",RowBox[
+{"0",",",RowBox[{"-","\[ImaginaryI]"}]}],"}"}],",",RowBox[{"{",RowBox[{"\[ImaginaryI]",",","0"}],"}"}]}],"}"}],",",RowBox[
+{"{",RowBox[{RowBox[{"{",RowBox[{"1",",","0"}],"}"}],",",RowBox[{"{",RowBox[{"0",",",RowBox[
+{"-","1"}]}],"}"}]}],"}"}]}],"}"}],StandardForm],"Output",CellLabel -> "Out[66]= ",
+ExpressionUUID -> "420b26d4-ae7c-42a0-a236-8f38211f885e"]},Open],ExpressionUUID -> "be3e6db6-43d1-4da6-92a2-d63a692b26b4"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"rUnit",StyleBox[RowBox[{" ","="," ","{"}]],"Sin",StyleBox[RowBox[
+{"[\[Theta]]"," "}]],"Cos",StyleBox[RowBox[{"[\[Phi]],"," "}]],"Sin",StyleBox[RowBox[
+{"[\[Theta]]"," "}]],"Sin",StyleBox[RowBox[{"[\[Phi]],"," "}]],"Cos","[\[Theta]]};"}],
+"WolframAlphaShort",CellLabel -> "In[4]:= ",ExpressionUUID -> "cba32c25-33d4-4a32-a9b7-e16d3d66627a"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],",",RowBox[
+{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}],",",RowBox[
+{"Cos","[","\[Theta]","]"}]}],"}"}],StandardForm],"Output",CellLabel -> "Out[4]= ",
+ExpressionUUID -> "dcaf6109-e416-4d9a-a0a8-fc24eb66b13c"]},Open],ExpressionUUID -> "80d0c52c-9717-4078-ad84-68322679000d"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"rHat",StyleBox[RowBox[{" ","="," "}]],"rUnit","/","Norm","[","rUnit","]"}],
+"WolframAlphaShort",CellLabel -> "In[5]:= ",ExpressionUUID -> "e1fe73d4-4a67-4cc2-979e-5555d042e938"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{FractionBox[RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],SqrtBox[RowBox[{SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{"Cos","[","\[Theta]","]"}],"]"}],"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"]"}],
+"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}],"]"}],"2"]}]]],",",FractionBox[RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}],SqrtBox[RowBox[{SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{"Cos","[","\[Theta]","]"}],"]"}],"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"]"}],
+"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}],"]"}],"2"]}]]],",",FractionBox[RowBox[{"Cos","[","\[Theta]","]"}],
+SqrtBox[RowBox[{SuperscriptBox[RowBox[{"Abs","[",RowBox[{"Cos","[","\[Theta]","]"}],"]"}],
+"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],"]"}],"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}],"]"}],
+"2"]}]]]}],"}"}],StandardForm],"Output",CellLabel -> "Out[5]= ",ExpressionUUID -> "080c07fb-de96-4e31-9cd8-f07e9d9895c6"]},
+Open],ExpressionUUID -> "1eaf8eec-8b6a-46c2-9322-ac9b9582ffe6"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"sigmaDotR",StyleBox[RowBox[{" ","="," "}]],"sigma",StyleBox[RowBox[
+{" ","."," "}]],"rHat",";"}],"WolframAlphaShort",CellLabel -> "In[6]:= ",ExpressionUUID -> "7d547ce8-08b2-4c84-982f-6fa70e552b75"],Cell[
+BoxData[
+RowBox[{"\[Sigma]",".",RowBox[{"{",RowBox[{FractionBox[RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],SqrtBox[RowBox[{SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{"Cos","[","\[Theta]","]"}],"]"}],"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"]"}],
+"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}],"]"}],"2"]}]]],",",FractionBox[RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}],SqrtBox[RowBox[{SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{"Cos","[","\[Theta]","]"}],"]"}],"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"]"}],
+"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}],"]"}],"2"]}]]],",",FractionBox[RowBox[{"Cos","[","\[Theta]","]"}],
+SqrtBox[RowBox[{SuperscriptBox[RowBox[{"Abs","[",RowBox[{"Cos","[","\[Theta]","]"}],"]"}],
+"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],"]"}],"2"],"+",SuperscriptBox[RowBox[{"Abs","[",RowBox[
+{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}],"]"}],
+"2"]}]]]}],"}"}]}],StandardForm],"Output",CellLabel -> "Out[6]= ",ExpressionUUID -> "1c136aa3-5e2e-412d-9442-280bb6eb968d"]},
+Open],ExpressionUUID -> "abe46d5f-071f-47c4-a51b-52c866b68793"],Cell[
+TextData[{"operator",StyleBox[
+RowBox[{" ","="," "}]],"I",StyleBox[RowBox[{" ","*"," "}]],"F","[","r",StyleBox[RowBox[
+{"]"," ","*"," ","("}]],"sigmaDotR",")"}],"WolframAlphaShort",ExpressionUUID -> "8b7ee5a9-8e49-48bd-9056-bda4a4d4b640"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"U","(","r",StyleBox[RowBox[{")"," ","="," "}]],"Exp","[","operator","]"}],
+"WolframAlphaShort",CellLabel -> "In[12]:= ",ExpressionUUID -> "760b31e6-4b26-4de1-b56b-e28b1df8d64e"],Cell[
+BoxData[
+RowBox[{RowBox[{"U","[","r","]"}],"\[Equal]",SuperscriptBox["\[ExponentialE]","x"]}],
+StandardForm],"Output",CellLabel -> "Out[12]= ",ExpressionUUID -> "d2a96825-8d5e-42b9-8f95-ab143a3e2361"]},
+Open],ExpressionUUID -> "d3d4a96a-5273-408a-ba29-35abff8a6abb"],Cell[
+TextData[{"U","(","r",StyleBox[
+RowBox[{")"," ","="," "}]],"Exp","[","i","*(","sigma",".","rHat",")*","F","(","r",")]"}],
+"WolframAlphaShort",CellLabel -> "In[1]:= ",ExpressionUUID -> "e400e372-f757-4f37-b36c-6c369033d200"]},
+StyleDefinitions -> "Default.nb",FrontEndVersion -> "14.3 for Wolfram Cloud 1.73 (July 23, 2025)",
+TaggingRules -> Association["TryRealOnly" -> False]]
