@@ -1,0 +1,303 @@
+Notebook[{Cell[
+CellGroupData[{Cell[
+BoxData[{RowBox[{RowBox[{"SetDirectory","[","\"/Applications\"","]"}],"\n"}],"\n",RowBox[
+{RowBox[{RowBox[{"coord"," ","="," ",RowBox[{"{",RowBox[{"r",","," ","\[Theta]",","," ","\[Phi]"}],"}"}]}],";"}],"\n","\n","\n"}],"\n",RowBox[
+{RowBox[{"metric"," ","="," ",RowBox[{"DiagonalMatrix","[",RowBox[{"{",RowBox[{"1",","," ",RowBox[
+{"r","^","2"}],","," ",RowBox[{RowBox[{"r","^","2"}]," ",RowBox[{RowBox[{"Sin","[","\[Theta]","]"}],"^","2"}]}]}],"}"}],"]"}]}],"\n","\n"}],"\n",RowBox[
+{RowBox[{"metricsign"," ","="," ","1"}],";"}],"\n",RowBox[{RowBox[{"<<","diffgeo.m"}],"\n","\n"}],"\n",RowBox[
+{RowBox[{"rhat"," ","="," ",RowBox[{"{",RowBox[{RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Cos","[","\[Phi]","]"}]}],","," ",RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}],","," ",RowBox[{"Cos","[","\[Theta]","]"}]}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"\[Sigma]"," ","="," ",RowBox[{"{",RowBox[{RowBox[{"PauliMatrix","[","1","]"}],","," ",RowBox[
+{"PauliMatrix","[","2","]"}],","," ",RowBox[{"PauliMatrix","[","3","]"}]}],"}"}]}],";"}],"\n",RowBox[
+{RowBox[{"U","[",RowBox[{"r_",","," ","\[Theta]_",","," ","\[Phi]_"}],"]"}]," ",":="," ",RowBox[
+{"MatrixExp","[",RowBox[{"\[ImaginaryI]",RowBox[{"(",RowBox[{"Dot","[",RowBox[{"rhat",","," ","\[Sigma]"}],"]"}],")"}]," ",RowBox[
+{"F","[","r","]"}]}],"]"}]}],"\n",RowBox[{RowBox[{RowBox[{"Ud","[",RowBox[{"r_",","," ","\[Theta]_",","," ","\[Phi]_"}],"]"}]," ",":="," ",RowBox[
+{"Simplify","[",RowBox[{RowBox[{"ConjugateTranspose","[",RowBox[{"U","[",RowBox[{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}],"]"}],","," ","\n","   ",RowBox[
+{"Assumptions"," ","\[Rule]"," ",RowBox[{"{",RowBox[{RowBox[{RowBox[{"F","[","r","]"}]," ","\[Element]"," ","Reals"}],","," ",RowBox[
+{"0"," ","\[LessEqual]"," ","\[Theta]"," ","\[LessEqual]"," ","\[Pi]"}],","," ",RowBox[
+{"0"," ","\[LessEqual]"," ","\[Phi]"," ","\[LessEqual]"," ",RowBox[{"2"," ","\[Pi]"}]}]}],"}"}]}]}],"]"}]}],";"}]}],
+"Code",CellChangeTimes -> {3.968968124064176`*^9,{3.969079539234713`*^9,3.9690795524200573`*^9},{3.969079654175778`*^9,3.9690796567095547`*^9}},
+CellLabel -> "In[200]:=",ExpressionUUID -> "6a180d50-4e5b-49e9-ba88-dc54e37cb214"],Cell[
+BoxData[
+"\"/Applications\""],"Output",CellChangeTimes -> {{3.9689681301682167`*^9,3.9689681302242403`*^9},3.9690795572288237`*^9,3.969079658750482`*^9},
+CellLabel -> "Out[200]=",ExpressionUUID -> "8187d9a5-cdc0-4967-8e43-1e437ef1eb80"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"1",",","0",",","0"}],"}"}],",",RowBox[{"{",RowBox[
+{"0",",",SuperscriptBox["r","2"],",","0"}],"}"}],",",RowBox[{"{",RowBox[{"0",",","0",",",RowBox[
+{SuperscriptBox["r","2"]," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],"2"]}]}],"}"}]}],"}"}]],
+"Output",CellChangeTimes -> {{3.9689681301682167`*^9,3.9689681302242403`*^9},3.9690795572288237`*^9,3.969079658751328`*^9},
+CellLabel -> "Out[202]=",ExpressionUUID -> "9edc191d-819e-47f4-bed6-d1a468380e58"]},
+Open],ExpressionUUID -> "ec35e25d-3246-47e0-8f48-f5c9aca96c7f"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{"FullSimplify","[",RowBox[{"U","[",RowBox[{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}],"]"}]," ","=="," ",RowBox[
+{"FullSimplify","[",RowBox[{RowBox[{"(",RowBox[{RowBox[{"Cos","[",RowBox[{"F","[","r","]"}],"]"}]," ",RowBox[
+{"IdentityMatrix","[","2","]"}]}],")"}]," ","+"," ",RowBox[{"\[ImaginaryI]"," ",RowBox[
+{"Sin","[",RowBox[{"F","[","r","]"}],"]"}]," ",RowBox[{"(",RowBox[{"Dot","[",RowBox[
+{"rhat",","," ","\[Sigma]"}],"]"}],")"}]}]}],"]"}]}]],"Code",CellChangeTimes -> {3.968968178612705`*^9},
+CellLabel -> "In[78]:=",ExpressionUUID -> "f2a5ee51-6bbf-4426-99bf-bb48b60120d3"],Cell[
+BoxData[
+"True"],"Output",CellChangeTimes -> {3.968968180174917`*^9},CellLabel -> "Out[78]=",
+ExpressionUUID -> "24c17f9f-b02e-4d05-a786-bdd29c886159"]},Open],ExpressionUUID -> "9445cf6a-875d-4cab-8311-de1f71e9d1c6"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{"Tr","[","\n","  ",RowBox[{"FullSimplify","[","\n","    ",RowBox[
+{"Sum","[",RowBox[{RowBox[{RowBox[{"inverse","[",RowBox[{"[",RowBox[{"i",","," ","j"}],"]"}],"]"}],RowBox[
+{RowBox[{"(",RowBox[{RowBox[{"partial","[",RowBox[{"U","[",RowBox[{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}],"]"}],"[",RowBox[
+{"[","i","]"}],"]"}],")"}],".",RowBox[{"(",RowBox[{RowBox[{"partial","[",RowBox[{"Ud","[",RowBox[
+{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}],"]"}],"[",RowBox[{"[","j","]"}],"]"}],")"}]}]}],","," ","\n","\[NonBreakingSpace]\[NonBreakingSpace]\[NonBreakingSpace]\[NonBreakingSpace]\[NonBreakingSpace]\[NonBreakingSpace] ",RowBox[
+{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}],","," ",RowBox[{"{",RowBox[{"j",","," ","1",","," ","3"}],"}"}]}],"]"}],"]"}],"]"}]," ","//"," ","FullSimplify"}]],
+"Code",CellChangeTimes -> {3.968968192990806`*^9},CellLabel -> "In[79]:=",ExpressionUUID -> "b25cad22-6d65-4b2a-bdea-50501b9e827a"],Cell[
+BoxData[
+RowBox[{FractionBox[RowBox[{"4"," ",SuperscriptBox[RowBox[{"Sin","[",RowBox[{"F","[","r","]"}],"]"}],
+"2"]}],SuperscriptBox["r","2"]],"+",RowBox[{"2"," ",SuperscriptBox[RowBox[{SuperscriptBox[
+"F","\[Prime]",MultilineFunction -> None],"[","r","]"}],"2"]}]}]],"Output",CellChangeTimes -> {3.9689681945434513`*^9},
+CellLabel -> "Out[79]=",ExpressionUUID -> "904a3ed8-3935-41c1-a40a-5cbbd350e7cd"]},
+Open],ExpressionUUID -> "a6ef67be-eb09-4950-bc5a-bb8b74699e49"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{"(*",RowBox[{RowBox[{RowBox[{"rhat","[",RowBox[{"\[Theta]_",","," ","\[Phi]_"}],"]"}]," ","="," ",RowBox[
+{"{",RowBox[{RowBox[{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Cos","[","\[Phi]","]"}]}],","," ",RowBox[
+{RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}],","," ",RowBox[
+{"Cos","[","\[Theta]","]"}]}],"}"}]}],";"}],"*)"}],"\n",RowBox[{RowBox[{RowBox[{"drdtheta"," ","="," ",RowBox[
+{"D","[",RowBox[{"rhat",","," ","\[Theta]"}],"]"}]}],";"}],"\n",RowBox[{RowBox[{"drdphi"," ","="," ",RowBox[
+{"D","[",RowBox[{"rhat",","," ","\[Phi]"}],"]"}]}],";"}],"\n","\n",RowBox[{RowBox[
+{"crossproduct"," ","="," ",RowBox[{"Cross","[",RowBox[{"drdtheta",","," ","drdphi"}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{"crossproductsimplified"," ","="," ",RowBox[{"Simplify","[","crossproduct","]"}]}],";"}],"\n",RowBox[
+{RowBox[{"sigmaDotCross"," ","="," ",RowBox[{"Sum","[",RowBox[{RowBox[{RowBox[{"\[Sigma]","[",RowBox[
+{"[","i","]"}],"]"}]," ","*"," ",RowBox[{"crossproductsimplified","[",RowBox[{"[","i","]"}],"]"}]}],","," ",RowBox[
+{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}]}],"]"}]}],";"}],"\n",RowBox[{RowBox[
+{"sigmaDotCrossSimplified"," ","="," ",RowBox[{"Simplify","[","sigmaDotCross","]"}]}],";"}],"\n","\n",RowBox[
+{RowBox[{"Fthetaphi"," ","="," ",RowBox[{"2","*","I"," ","*"," ","sigmaDotCrossSimplified"," ","*"," ",RowBox[
+{RowBox[{"SinF","[","r","]"}],"^","2"}]}]}],";"}],"\n",RowBox[{"(*",RowBox[{"Fthetaphi"," ","//"," ","MatrixForm"}],"*)"}],"\n",RowBox[
+{"FthetaphiSimplified"," ","="," ",RowBox[{"Simplify","[","Fthetaphi","]"}]}]}]}]],
+"Code",CellChangeTimes -> {{3.9690048506933737`*^9,3.9690051288441`*^9},{3.969005730087296`*^9,3.9690057381366568`*^9},{3.969005770962325`*^9,3.969006032778569`*^9},{3.969006239928955`*^9,3.969006284166913`*^9},{3.969006324991997`*^9,3.969006343091282`*^9},{3.9690795819538803`*^9,3.9690796112300243`*^9},{3.9690796434297543`*^9,3.969079647481749`*^9}},
+CellLabel -> "In[192]:=",ExpressionUUID -> "6b71f72a-648c-4700-ab81-74d52be161b9"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"Cos","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",SuperscriptBox[
+RowBox[{"SinF","[","r","]"}],"2"]}],",",RowBox[{"2"," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],
+"2"]," ",RowBox[{"(",RowBox[{RowBox[{"\[ImaginaryI]"," ",RowBox[{"Cos","[","\[Phi]","]"}]}],"+",RowBox[
+{"Sin","[","\[Phi]","]"}]}],")"}]," ",SuperscriptBox[RowBox[{"SinF","[","r","]"}],
+"2"]}]}],"}"}],",",RowBox[{"{",RowBox[{RowBox[{"2"," ","\[ImaginaryI]"," ",SuperscriptBox[
+RowBox[{"Sin","[","\[Theta]","]"}],"2"]," ",RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"+",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}]," ",SuperscriptBox[
+RowBox[{"SinF","[","r","]"}],"2"]}],",",RowBox[{RowBox[{"-","2"}]," ","\[ImaginaryI]"," ",RowBox[
+{"Cos","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",SuperscriptBox[
+RowBox[{"SinF","[","r","]"}],"2"]}]}],"}"}]}],"}"}]],"Output",CellChangeTimes -> {3.9690063445515823`*^9,3.9690796193518763`*^9,3.969079649524534`*^9},
+CellLabel -> "Out[199]=",ExpressionUUID -> "354362f1-f162-43fd-8e69-46222902805d"]},
+Open],ExpressionUUID -> "16b7ac09-2d66-4dbf-831b-d6e8929c1be8"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"sigmaDotrhat"," ","="," ",RowBox[{"Sum","[",RowBox[
+{RowBox[{RowBox[{"\[Sigma]","[",RowBox[{"[","i","]"}],"]"}]," ","*"," ",RowBox[{"rhat","[",RowBox[
+{"[","i","]"}],"]"}]}],","," ",RowBox[{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}]}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"sigmaDotrhatSimplified"," ","="," ",RowBox[{"Simplify","[","sigmaDotrhat","]"}]}],";"}],"\n"}],"\n",RowBox[
+{RowBox[{"sigmaDotpartialrhat"," ","="," ",RowBox[{"Sum","[",RowBox[{RowBox[{RowBox[
+{"\[Sigma]","[",RowBox[{"[","i","]"}],"]"}]," ","*"," ",RowBox[{"drdphi","[",RowBox[
+{"[","i","]"}],"]"}]}],","," ",RowBox[{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}]}],"]"}]}],";"}],"\n",RowBox[
+{RowBox[{RowBox[{"sigmaDotpartialrhatSimplified"," ","="," ",RowBox[{"Simplify","[","sigmaDotpartialrhat","]"}]}],";"}],"\n"}],"\n",RowBox[
+{"Frphi"," ","="," ",RowBox[{RowBox[{"(",RowBox[{RowBox[{"(",RowBox[{RowBox[{"Ud","[",RowBox[
+{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}]," ","*"," ",RowBox[{"(","sigmaDotrhatSimplified",")"}]," ","*"," ",RowBox[
+{"(","sigmaDotpartialrhatSimplified",")"}]}],")"}]," ","-"," ",RowBox[{"(",RowBox[
+{RowBox[{"(","sigmaDotpartialrhatSimplified",")"}]," ","*"," ",RowBox[{"(","sigmaDotrhatSimplified",")"}]," ","*"," ",RowBox[
+{"U","[",RowBox[{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}]}],")"}]}],")"}]," ","*"," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{RowBox[{"F","'"}],"[","r","]"}]}]}],"\n",RowBox[
+{"FrphiSimplified"," ","="," ",RowBox[{"Simplify","[","Frphi","]"}]}]}],"Code",CellChangeTimes -> {{3.969006157419182`*^9,3.969006169009563`*^9},{3.969007022135335`*^9,3.969007045650627`*^9},{3.969007080983675`*^9,3.969007148030498`*^9},{3.969007187123385`*^9,3.969007629539714`*^9}},
+CellLabel -> "In[154]:=",ExpressionUUID -> "408a3af1-f75b-4629-8cb5-118acbd5c563"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{"0",",",RowBox[{RowBox[{"(",RowBox[{RowBox[
+{RowBox[{"-",FractionBox["1","2"]}]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[
+{"-","\[ImaginaryI]"}]," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[
+{"-","1"}],"+",SuperscriptBox["\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]}],")"}]," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],
+"3"]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[{"Cos","[","\[Phi]","]"}]}],"-",RowBox[
+{"Sin","[","\[Phi]","]"}]}],")"}]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"-",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}],"2"]}],"-",RowBox[
+{SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],"2"]," ",RowBox[{"(",RowBox[{RowBox[
+{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[{"Cos","[","\[Phi]","]"}]}],"-",RowBox[
+{"Sin","[","\[Phi]","]"}]}],")"}]," ",RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"-",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}]," ",RowBox[{"(",RowBox[
+{RowBox[{RowBox[{"-",FractionBox["1","2"]}]," ",SuperscriptBox["\[ExponentialE]",
+RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"-",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}]}],"+",RowBox[
+{FractionBox["1","2"]," ",SuperscriptBox["\[ExponentialE]",RowBox[{"\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],"-",RowBox[{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}]}],")"}]}]}],")"}]}]}],")"}]," ",RowBox[{"SinF","[","r","]"}]," ",RowBox[
+{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}]}],"}"}],",",RowBox[
+{"{",RowBox[{RowBox[{RowBox[{"(",RowBox[{RowBox[{RowBox[{"-",FractionBox["1","2"]}]," ","\[ImaginaryI]"," ",SuperscriptBox[
+"\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox["\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]}],")"}]," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],
+"3"]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"+",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}],"3"]}],"-",RowBox[
+{"\[ImaginaryI]"," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],"2"]," ",SuperscriptBox[
+RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"+",RowBox[{"\[ImaginaryI]"," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}]}],")"}],"2"]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"-",FractionBox[
+"1","2"]}]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],"+",RowBox[{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}]}],")"}]}],"+",RowBox[{FractionBox["1","2"]," ",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"+",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}]}]}],")"}]}]}],")"}]," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}],",","0"}],"}"}]}],"}"}]],
+"Output",CellChangeTimes -> {3.969007574497439`*^9,3.969007633718668`*^9},CellLabel -> "Out[158]=",
+ExpressionUUID -> "62602483-2bfa-456b-ae31-d94eab276e02"],Cell[
+BoxData[RowBox[{"{",RowBox[
+{RowBox[{"{",RowBox[{"0",",",RowBox[{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[
+{"-","\[ImaginaryI]"}]," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[
+{"-","1"}],"+",SuperscriptBox["\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]}],")"}]," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],
+"3"]," ",RowBox[{"(",RowBox[{RowBox[{"\[ImaginaryI]"," ",RowBox[{"Cos","[",RowBox[
+{"3"," ","\[Phi]"}],"]"}]}],"+",RowBox[{"Sin","[",RowBox[{"3"," ","\[Phi]"}],"]"}]}],")"}]," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}]}],"}"}],",",RowBox[
+{"{",RowBox[{RowBox[{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]}],")"}]," ",SuperscriptBox[
+RowBox[{"Sin","[","\[Theta]","]"}],"3"]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Cos","[","\[Phi]","]"}]}],"-",RowBox[{"Sin","[","\[Phi]","]"}]}],")"}],
+"3"]," ",RowBox[{"SinF","[","r","]"}]," ",RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}],",","0"}],"}"}]}],"}"}]],
+"Output",CellChangeTimes -> {3.969007574497439`*^9,3.969007633761435`*^9},CellLabel -> "Out[159]=",
+ExpressionUUID -> "76f41c08-bfe5-444a-8777-2f31003bbce2"]},Open],ExpressionUUID -> "00b9aae4-a85c-414f-92b1-22bbff007fbf"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{RowBox[{"\[Theta]hat"," ","="," ",RowBox[{"{",RowBox[
+{RowBox[{RowBox[{"Cos","[","\[Theta]","]"}]," ",RowBox[{"Cos","[","\[Phi]","]"}]}],","," ",RowBox[
+{RowBox[{"Cos","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}],","," ",RowBox[
+{"-",RowBox[{"Sin","[","\[Theta]","]"}]}]}],"}"}]}],";"}],"\n"}],"\n",RowBox[{RowBox[
+{"sigmaDottheta"," ","="," ",RowBox[{"Sum","[",RowBox[{RowBox[{RowBox[{"\[Sigma]","[",RowBox[
+{"[","i","]"}],"]"}]," ","*"," ",RowBox[{"\[Theta]hat","[",RowBox[{"[","i","]"}],"]"}]}],","," ",RowBox[
+{"{",RowBox[{"i",","," ","1",","," ","3"}],"}"}]}],"]"}]}],";"}],"\n",RowBox[{RowBox[
+{RowBox[{"sigmaDotthetaSimplified"," ","="," ",RowBox[{"Simplify","[","sigmaDottheta","]"}]}],";"}],"\n"}],"\n",RowBox[
+{"Frtheta"," ","="," ",RowBox[{RowBox[{"(",RowBox[{RowBox[{"(",RowBox[{RowBox[{"(","sigmaDotthetaSimplified",")"}]," ","*"," ",RowBox[
+{"(","sigmaDotrhatSimplified",")"}],"*",RowBox[{"U","[",RowBox[{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}]}],")"}]," ","-"," ",RowBox[
+{"(",RowBox[{RowBox[{"Ud","[",RowBox[{"r",","," ","\[Theta]",","," ","\[Phi]"}],"]"}]," ","*"," ",RowBox[
+{"(","sigmaDotthetaSimplified",")"}]," ","*"," ",RowBox[{"(","sigmaDotrhatSimplified",")"}]}],")"}]}],")"}]," ","*"," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{RowBox[{"F","'"}],"[","r","]"}]}]}],"\n",RowBox[
+{"FrthethaSimplified"," ","="," ",RowBox[{"Simplify","[","Frtheta","]"}]}]}],"Code",
+CellChangeTimes -> {{3.969008648515101`*^9,3.969009061032226`*^9},{3.969009202735952`*^9,3.969009262967546`*^9},{3.9690792249860897`*^9,3.969079234648885`*^9},{3.9690792766675386`*^9,3.969079459584187`*^9}},
+CellLabel -> "In[170]:=",ExpressionUUID -> "fa287c0f-28e5-4859-80a9-c71976dcb255"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{RowBox[{RowBox[{"(",RowBox[{RowBox[{RowBox[
+{"-",RowBox[{"Cos","[","\[Theta]","]"}]}]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[
+{"-",FractionBox["1","2"]}]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",RowBox[{"Cos","[","\[Theta]","]"}]}],")"}]}],"+",RowBox[
+{FractionBox["1","2"]," ",SuperscriptBox["\[ExponentialE]",RowBox[{"\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{"1","+",RowBox[{"Cos","[","\[Theta]","]"}]}],")"}]}]}],")"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],"+",RowBox[{FractionBox["1","2"]," ",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"Cos","[","\[Theta]","]"}]," ",RowBox[{"(",RowBox[{"1","-",RowBox[{"Cos","[","\[Theta]","]"}],"+",RowBox[
+{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","2"}]," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{"1","+",RowBox[{"Cos","[","\[Theta]","]"}]}],")"}]}]}],")"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}]}],")"}]," ",RowBox[{"SinF","[","r","]"}]," ",RowBox[
+{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}],",",RowBox[
+{RowBox[{"(",RowBox[{RowBox[{FractionBox["1","2"]," ",SuperscriptBox["\[ExponentialE]",
+RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox["\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]}],")"}]," ",RowBox[{"Cos","[","\[Theta]","]"}]," ",SuperscriptBox[
+RowBox[{"Sin","[","\[Theta]","]"}],"2"]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[
+{"Cos","[","\[Phi]","]"}],"-",RowBox[{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}],
+"3"]}],"+",RowBox[{RowBox[{"Cos","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",SuperscriptBox[
+RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"-",RowBox[{"\[ImaginaryI]"," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}]}],")"}],"2"]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"-",FractionBox[
+"1","2"]}]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],"-",RowBox[{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}]}],")"}]}],"+",RowBox[{FractionBox["1","2"]," ",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"-",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}]}]}],")"}]}]}],")"}]," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}]}],"}"}],",",RowBox[
+{"{",RowBox[{RowBox[{RowBox[{"(",RowBox[{RowBox[{FractionBox["1","2"]," ",SuperscriptBox[
+"\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox["\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]}],")"}]," ",RowBox[{"Cos","[","\[Theta]","]"}]," ",SuperscriptBox[
+RowBox[{"Sin","[","\[Theta]","]"}],"2"]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[
+{"Cos","[","\[Phi]","]"}],"+",RowBox[{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}],
+"3"]}],"+",RowBox[{RowBox[{"Cos","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",SuperscriptBox[
+RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"+",RowBox[{"\[ImaginaryI]"," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}]}],")"}],"2"]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"-",FractionBox[
+"1","2"]}]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[
+{"Sin","[","\[Theta]","]"}]}],"+",RowBox[{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"Sin","[","\[Phi]","]"}]}]}],")"}]}],"+",RowBox[{FractionBox["1","2"]," ",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]," ",RowBox[
+{"(",RowBox[{RowBox[{RowBox[{"Cos","[","\[Phi]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],"+",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}]}]}],")"}]}]}],")"}]," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}],",",RowBox[
+{RowBox[{"(",RowBox[{RowBox[{"-",RowBox[{"(",RowBox[{RowBox[{"(",RowBox[{RowBox[{RowBox[
+{"-",FractionBox["1","2"]}]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{"-","1"}],"-",RowBox[{"Cos","[","\[Theta]","]"}]}],")"}]}],"+",RowBox[
+{FractionBox["1","2"]," ",SuperscriptBox["\[ExponentialE]",RowBox[{"\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{"1","-",RowBox[{"Cos","[","\[Theta]","]"}]}],")"}]}]}],")"}]," ",RowBox[
+{"Cos","[","\[Theta]","]"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}],")"}]}],"+",RowBox[
+{FractionBox["1","2"]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"Cos","[","\[Theta]","]"}]," ",RowBox[{"(",RowBox[
+{"1","+",SuperscriptBox["\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]],"+",RowBox[{RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]}],")"}]," ",RowBox[
+{"Cos","[","\[Theta]","]"}]}]}],")"}]," ",RowBox[{"Sin","[","\[Theta]","]"}]}]}],")"}]," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}]}],"}"}]}],"}"}]],
+"Output",CellChangeTimes -> {{3.969009042302271`*^9,3.9690090628659163`*^9},3.9690794696329947`*^9},
+CellLabel -> "Out[173]=",ExpressionUUID -> "d93322ff-7b48-42d2-97f7-e88224548af7"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{"{",RowBox[{RowBox[{RowBox[{"-",SuperscriptBox["\[ExponentialE]",
+RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[{"F","[","r","]"}]}]]}]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox["\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[
+{"F","[","r","]"}]}]]}],")"}]," ",SuperscriptBox[RowBox[{"Cos","[","\[Theta]","]"}],
+"2"]," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[{"SinF","[","r","]"}]," ",RowBox[
+{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}],",",RowBox[
+{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]}],")"}]," ",RowBox[
+{"Cos","[","\[Theta]","]"}]," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],
+"2"]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"-",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}],"3"]," ",RowBox[{"SinF","[","r","]"}]," ",RowBox[
+{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}]}],"}"}],",",RowBox[
+{"{",RowBox[{RowBox[{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]}],")"}]," ",RowBox[
+{"Cos","[","\[Theta]","]"}]," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],
+"2"]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[{"Cos","[","\[Phi]","]"}],"+",RowBox[
+{"\[ImaginaryI]"," ",RowBox[{"Sin","[","\[Phi]","]"}]}]}],")"}],"3"]," ",RowBox[{"SinF","[","r","]"}]," ",RowBox[
+{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}],",",RowBox[
+{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","\[ImaginaryI]"}]," ",RowBox[
+{"F","[","r","]"}]}]]," ",RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"2"," ","\[ImaginaryI]"," ",RowBox[{"F","[","r","]"}]}]]}],")"}]," ",SuperscriptBox[
+RowBox[{"Cos","[","\[Theta]","]"}],"2"]," ",RowBox[{"Sin","[","\[Theta]","]"}]," ",RowBox[
+{"SinF","[","r","]"}]," ",RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}]}]}],"}"}]}],"}"}]],
+"Output",CellChangeTimes -> {{3.969009042302271`*^9,3.9690090628659163`*^9},3.969079469701025`*^9},
+CellLabel -> "Out[174]=",ExpressionUUID -> "a0a8fb0a-6c5a-4701-8214-98fa4c53b1f0"]},
+Open],ExpressionUUID -> "b3b018e8-ea60-446a-b515-6635c58abcda"],Cell[
+BoxData[""],
+"Input",CellChangeTimes -> {{3.969006181083578`*^9,3.969006181085046`*^9}},ExpressionUUID -> "65639af5-b550-498d-86b7-bbf937694dbc"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{"FullSimplify","[",RowBox[{RowBox[{"2","*","1","*",RowBox[
+{"(",RowBox[{"1","/",RowBox[{"r","^","2"}]}],")"}],"*",RowBox[{"Tr","[",RowBox[{"FrthethaSimplified","^","2"}],"]"}]}]," ","+"," ",RowBox[
+{"2","*","1","*",RowBox[{"(",RowBox[{RowBox[{"1","/",RowBox[{"r","^","2"}]}]," ",RowBox[
+{RowBox[{"Sin","[","\[Theta]","]"}],"^","2"}]}],")"}],"*",RowBox[{"Tr","[",RowBox[
+{"FrphiSimplified","^","2"}],"]"}]}]," ","+"," ",RowBox[{"2","*",RowBox[{"(",RowBox[
+{RowBox[{"1","/",RowBox[{"r","^","4"}]}]," ",RowBox[{RowBox[{"Sin","[","\[Theta]","]"}],"^","2"}]}],")"}],"*",RowBox[
+{"Tr","[",RowBox[{"FthetaphiSimplified","^","2"}],"]"}]}]}],"]"}]," ","//"," ","FullSimplify"}]],
+"Code",CellChangeTimes -> {{3.9690797454158163`*^9,3.969079813657856`*^9},{3.969079955724086`*^9,3.969079965492929`*^9}},
+CellLabel -> "In[210]:=",ExpressionUUID -> "234727bb-e028-401d-97b6-8f8c4fc62fc6"],Cell[
+BoxData[
+RowBox[{"-",FractionBox[RowBox[{"16"," ",SuperscriptBox[RowBox[{"Cos","[","\[Theta]","]"}],
+"2"]," ",SuperscriptBox[RowBox[{"Sin","[","\[Theta]","]"}],"2"]," ",SuperscriptBox[
+RowBox[{"SinF","[","r","]"}],"2"]," ",RowBox[{"(",RowBox[{RowBox[{SuperscriptBox[
+RowBox[{"Sin","[","\[Theta]","]"}],"2"]," ",SuperscriptBox[RowBox[{"SinF","[","r","]"}],
+"2"]}],"+",RowBox[{SuperscriptBox["r","2"]," ",SuperscriptBox[RowBox[{"Cos","[","\[Theta]","]"}],
+"2"]," ",SuperscriptBox[RowBox[{"Sin","[",RowBox[{"F","[","r","]"}],"]"}],"2"]," ",SuperscriptBox[
+RowBox[{SuperscriptBox["F","\[Prime]",MultilineFunction -> None],"[","r","]"}],"2"]}]}],")"}]}],
+SuperscriptBox["r","4"]]}]],"Output",CellChangeTimes -> {3.969079819695299`*^9,3.969079969993648`*^9},
+CellLabel -> "Out[210]=",ExpressionUUID -> "dcccc0c2-595c-404e-b108-47e44e62d042"]},
+Open],ExpressionUUID -> "a09dcef2-9e11-4b09-9be0-83bf9c200f28"],Cell[
+BoxData[""],
+"Input",CellChangeTimes -> {{3.969004846761294`*^9,3.969004848833906`*^9}},ExpressionUUID -> "eec1ba83-e704-4253-b7ba-53d934b01e1c"]},
+StyleDefinitions -> "Default.nb",WindowSize -> {1135,741},WindowMargins -> {{131,Automatic},{Automatic,4}},
+FrontEndVersion -> "14.3 for Wolfram Cloud 1.74 (September 30, 2025)",ExpressionUUID -> "0585ccdc-c6b3-4493-a121-f3c5cbc1cd55"]
