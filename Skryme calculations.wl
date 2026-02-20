@@ -169,3 +169,70 @@ Clear[Udr, Ud\[Theta], Ud\[Phi]];
 Udr[r_, \[Theta]_, \[Phi]_] := UdrFast[r, \[Theta], \[Phi]];
 Ud\[Theta][r_, \[Theta]_, \[Phi]_] := D[UdFast[r, \[Theta], \[Phi]], \[Theta]];
 Ud\[Phi][r_, \[Theta]_, \[Phi]_] := D[UdFast[r, \[Theta], \[Phi]], \[Phi]];
+
+$Assumptions = {r \[Element] Reals, F[r] \[Element] Reals, 0 <= \[Theta] <= \[Pi], 0 <= \[Phi] <= 2 \[Pi]};
+
+F\[Theta]\[Phi] = (Ud\[Phi][r, \[Theta], \[Phi]] . U\[Theta][r, \[Theta], \[Phi]]) - (Ud\[Theta][r, \[Theta], \[Phi]] . U\[Phi][r, \[Theta], \[Phi]]) // FullSimplify;
+Tr[F\[Theta]\[Phi]];
+F\[Theta]\[Phi]T = Tr[F\[Theta]\[Phi] . F\[Theta]\[Phi]] //FullSimplify
+(*F\[Theta]\[Phi]Simplified[r_, \[Theta]_, \[Phi]_] := Module[{rh = rhat, \[Sigma]vec = \[Sigma]}, 2 I Sin[F[r]]^2 Sin[\[Theta]] (rh. \[Sigma]vec)]*)
+(*rh = rhat, \[Sigma]vec = \[Sigma] = local variables; temporary *)
+F\[Theta]\[Phi]Simplified[r_, \[Theta]_, \[Phi]_] := 2 I Sin[F[r]]^2 Sin[\[Theta]] (rhat . \[Sigma])
+
+F\[Phi]r = (Udr[r, \[Theta], \[Phi]] . U\[Phi][r, \[Theta], \[Phi]]) - (Ud\[Phi][r, \[Theta], \[Phi]] . Ur[r, \[Theta], \[Phi]]) // FullSimplify;
+F\[Phi]rT = Tr[F\[Phi]r . F\[Phi]r] // FullSimplify
+F\[Phi]rSimplified[r_, \[Theta]_, \[Phi]_] := - 2 I Cos[F[r]] Sin[F[r]] Sin[\[Theta]] F'[r] (rhat . \[Sigma])
+
+Fr\[Theta] = (Ud\[Theta][r, \[Theta], \[Phi]] . Ur[r, \[Theta], \[Phi]]) - (Udr[r, \[Theta], \[Phi]] . U\[Theta][r, \[Theta], \[Phi]]) // FullSimplify;
+Fr\[Theta]T = Tr[Fr\[Theta] . Fr\[Theta]] // FullSimplify
+Fr\[Theta]Simplified[r_, \[Theta]_, \[Phi]_] := - 2 I Cos[F[r]] Sin[F[r]] F'[r] (rhat . \[Sigma])
+
+$Assumptions = {r \[Element] Reals, F[r] \[Element] Reals, 0 <= \[Theta] <= \[Pi], 0 <= \[Phi] <= 2 \[Pi]};
+(*{r, \[Theta], \[Phi]} -> {1, 2, 3}*)
+
+expr1 = FullSimplify[2 * inverse[[1, 1]] * inverse[[3, 3]] * Tr[F\[Phi]rSimplified[r, \[Theta], \[Phi]] . F\[Phi]rSimplified[r, \[Theta], \[Phi]]], Assumptions->{r > 0}];
+expr2 = FullSimplify[2 * inverse[[1, 1]] * inverse[[2, 2]] * Tr[Fr\[Theta]Simplified[r, \[Theta], \[Phi]] . Fr\[Theta]Simplified[r, \[Theta], \[Phi]]]];
+expr3 = FullSimplify[2 * inverse[[2, 2]] * inverse[[3, 3]] * Tr[F\[Theta]\[Phi]Simplified[r, \[Theta], \[Phi]] . F\[Theta]\[Phi]Simplified[r, \[Theta], \[Phi]]]];
+
+F\[Mu]\[Nu]F\[Mu]\[Nu]T = FullSimplify[expr1 + expr2 + expr3, Assumptions->r > 0]
+
+result = F\[Mu]\[Nu]F\[Mu]\[Nu]T // TrigExpand // FullSimplify
+resultsimplified = Simplify[
+  TrigReduce[
+    -((16 Sin[F[r]]^4 (1 + 2 r^2 Cot[F[r]]^2 F'[r]^2))/r^4)
+  ] /. Sin[F[r]]^2 Cos[F[r]]^2 -> (1/4) Sin[2 F[r]]^2
+]
+
+Integrate[resultsimplified * r^2 * Sin[\[Theta]], {r, 0, \[Infinity]}, {\[Theta], 0, \[Pi]}, {\[Phi], 0, 2 \[Pi]}] // FullSimplify
+
+(*Spin must be an integer or half-integer >= 0*)
+SpinQ[J_] := IntegerQ[2 J] && J >= 0
+
+(*Ladder operators J+ and J_ which are (2J + 1)x(2J + 1) matrices*)
+Jplus[J_?SpinQ] := Jplus[J] = SparseArray[Band[{1, 2}] -> Table[Sqrt[J(J + 1) - m(m + 1)], {m, J - 1, -J, -1}], {2 J + 1,   2 J + 1}]
+Jminus[J_?SpinQ] := Jminus[J] = Transpose[Jplus[J]]
+
+(*j1 = (J+ + J_)/2, j2 = (J+ - J_)/2i, j3 = 1/2(J+J_ - J_J+)*)
+j1[J_?SpinQ] := j1[J] = (Jplus[J] + Jminus[J])/2
+j2[J_?SpinQ] := j2[J] = (Jplus[J] - Jminus[J])/(2I)
+j3[J_?SpinQ] := j3[J] = SparseArray[Band[{1,1}] -> Range[J, -J, -1], {2 J + 1, 2 J + 1}]
+
+(*Arranging the generators as vectors*)
+Spin[J_?SpinQ] := {j1[J], j2[J], j3[J]};
+SpinQ[1/2]
+
+(*radial unit vector*)
+rhat = {Sin[\[Theta]] Cos[\[Phi]], Sin[\[Theta]] Sin[\[Phi]], Cos[\[Theta]]};
+
+(*For spin = 1/2*)
+(*rhat.j = rhat1*j1 + rhat2*j2 + rhat3*j3*)
+U[J_?SpinQ, r_, \[Theta]_, \[Phi]_] := MatrixExp[I F[r] Sum[rhat[[i]] Spin[J][[i]], {i, 3}]];
+Spin[J] = Spin[1/2];
+(*produces the (2x2) SU(2) matrix*)
+FullSimplify[U[1/2, r, \[Theta], \[Phi]], Assumptions -> {F[r] \[Element] Reals}]
+
+Ud[J_?SpinQ, r_, \[Theta]_, \[Phi]_] := Simplify[ConjugateTranspose[U[J, r, \[Theta], \[Phi]]], 
+   Assumptions -> {r \[Element] Reals, F[r] \[Element] Reals, 0 <= \[Theta] <= \[Pi], 0 <= \[Phi] <= 2 \[Pi]}];
+Spin[J] := Spin[1/2]
+FullSimplify[Ud[1/2, r, \[Theta], \[Phi]], Assumptions -> {F[r] \[Element] Reals, 0 <= \[Theta] <= \[Pi], 0 <= \[Phi] <= 2 \[Pi]}]
+
