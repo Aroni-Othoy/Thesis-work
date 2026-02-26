@@ -205,6 +205,24 @@ resultsimplified = Simplify[
 
 Integrate[resultsimplified * r^2 * Sin[\[Theta]], {r, 0, \[Infinity]}, {\[Theta], 0, \[Pi]}, {\[Phi], 0, 2 \[Pi]}] // FullSimplify
 
+
+(*L = (F(r), F'(r), r)
+where, L is the Lagrangian equation of motion*)
+
+L = -((16 Sin[F[r]]^2 (Sin[F[r]]^2+2 r^2 Cos[F[r]]^2 Derivative[1][F][r]^2))/r^4);
+(*vary F[r]*)
+expr1 = D[L, F[r]];
+
+(*Euler-Lagrange e.o.m = d/dr(partial L/partial F') - (partial L/ partial F)*)
+eom = D[D[L, F'[r]], r] - expr1 // FullSimplify;
+
+(*simplify the expression*)
+expr = Factor[eom] // TrigReduce
+
+(*set the equation of motion to zero*)
+expr == 0
+
+
 (*Spin must be an integer or half-integer >= 0*)
 SpinQ[J_] := IntegerQ[2 J] && J >= 0
 
