@@ -127,6 +127,8 @@ resultsimplified = Simplify[
 
 Integrate[resultsimplified * r^2 * Sin[\[Theta]], {r, 0, \[Infinity]}, {\[Theta], 0, \[Pi]}, {\[Phi], 0, 2 \[Pi]}] // FullSimplify
 
+
+
 (*Spin must be an integer or half-integer >= 0*)
 SpinQ[J_] := IntegerQ[2 J] && J >= 0
 
